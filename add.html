@@ -94,7 +94,8 @@
      //empêcher l'envoie du formulaire
     e.preventDefault();
 
-    let idsJoueurs = $("#joueurs").text();
+    let idsJoueurs = $("#joueurs").val();
+    console.log('OKKKK');
     //idsJoueurs => liste des ids des joueurs selected
 
     /*let joueursSelectionnes = joueurs.filter(j =>
@@ -102,11 +103,11 @@
     );*/ 
     let joueursSelectionnes=[];
     joueurs.forEach((j,pos)=>{
-        if(idsJoueurs.includes(j.id)){
+        if(idsJoueurs.includes(j.id.toString())){
             joueursSelectionnes.push(j);
         }
     });
-    console.table('joueur selectionnes: '+joueursSelectionnes);
+    
 
     let logoFile = document.querySelector('#logo').files[0];
     let logoPath = logoFile ? URL.createObjectURL(logoFile) : "";

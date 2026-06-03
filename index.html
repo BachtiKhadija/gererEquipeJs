@@ -38,8 +38,10 @@
 </div>
 
 <script type="text/javascript">
+  
     $(document).ready(function () {
    if(localStorage.getItem("equipes")){
+    console.table(JSON.parse(localStorage.getItem("equipes")));
     afficherEquipes(JSON.parse(localStorage.getItem("equipes")));
    }else{
     $.ajax({
@@ -71,6 +73,7 @@ function afficherEquipes(equipes) {
           joueurs+=j.nom+sep;
         });
          //transformer joueur en tr
+        
         html += `
 
         <tr>
